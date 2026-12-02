@@ -11,12 +11,27 @@ public class CursoMapper implements CommonMapper<CursoRequest, CursoResponse, Cu
 
     @Override
     public Curso requestAEntidad(CursoRequest request) {
-        return null;
+
+        return request == null
+                ? null
+                : Curso.crear(
+                        request.nombre(),
+                        request.descripcion(),
+                        request.creditos()
+        );
     }
 
     @Override
     public CursoResponse entidadAResponse(Curso entidad) {
-        return null;
+
+        return entidad == null
+                ? null
+                : new CursoResponse(
+                        entidad.getId(),
+                        entidad.getNombre(),
+                        entidad.getDescripcion(),
+                        entidad.getCreditos()
+        );
     }
 
     public DatosCurso entidadADatosCurso(Curso entidad) {
