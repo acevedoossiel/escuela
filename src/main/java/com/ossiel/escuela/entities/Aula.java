@@ -1,10 +1,15 @@
 package com.ossiel.escuela.entities;
 
+import com.ossiel.escuela.utils.StringCustomUtils;
+import com.ossiel.escuela.utils.ValoresNumericosUtils;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "AULAS")
@@ -19,9 +24,40 @@ public class Aula {
     @Column(name = "ID_AULA")
     private Long id;
 
-    @Column(name = "NOMBRE", nullable = false, length = 30, unique = true)
+    @Column(name = "NOMBRE", length = 30, nullable = false, unique = true)
     private String nombre;
 
-    @Column(name = "CAPACIDAD", nullable = false)
+    @Column(name = "CAPACIDAD", precision = 4, scale = 0, nullable = false)
     private Integer capacidad;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "aula", fetch = FetchType.LAZY)
+    private List<Grupo> grupos = new ArrayList<>();
+
+
+
+    public static Aula crear(String nombre, Integer capacidad) {
+        validarDatos(nombre, capacidad);
+
+        return Aula.builder()
+                .nombre(nombre.trim())
+                .capacidad(capacidad)
+                .build();
+    }
+
+    public void actualizar(String nombre, Integer capacidad) {
+        validarDatos(nombre, capacidad);
+
+        this.nombre = nombre.trim();
+        this.capacidad = capacidad;
+    }
+
+    public static void validarDatos(String nombre, Integer capacidad){
+
+        StringCustomUtils.validarNoVacio(nombre, "El nombre es requerido");
+        StringCustomUtils.validarTamanio(nombre, 2, 30, "El nombre debe tener entre 2 y 50 caracteres");
+        ValoresNumericosUtils.validarNumeroRequerido(capacidad, "Capacidad es requerido");
+        ValoresNumericosUtils.validarEnteroPositivo(capacidad, "Capacidad debe ser mayor que 0");
+
+    }
 }
