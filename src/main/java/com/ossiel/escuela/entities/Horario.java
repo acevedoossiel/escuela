@@ -32,4 +32,44 @@ public class Horario {
 
     @Column(name = "HORA_FIN", length = 5, nullable = false)
     private String horaFin;
+
+    private static void validarDatos(String nombre, String apellidoPaterno) {
+
+    }
+
+    public void asignarDatosGrupo(Grupo grupo){
+        //validar datos
+
+        this.grupo= grupo;
+    }
+
+    public void actualizar(Grupo grupo, DiaSemana dia, String horaInicio, String horaFin) {
+
+        //validar datos
+        //validar unicidad con la funcion en base
+
+        this.grupo = grupo;
+        this.diaSemana = dia;
+        this.horaInicio = horaInicio;
+        this.horaFin = horaFin;
+    }
+
+    public static Horario crear(DiaSemana dia, String horaInicio, String horaFin) {
+
+        //validar datos
+        //validar unicidad con la funcion en base
+
+        return Horario.builder()
+                .diaSemana(dia)
+                .horaInicio(horaInicio)
+                .horaFin(horaFin)
+                .build();
+    }
+
+    public String obtenerHorario() {
+        return String.join(" ",
+                this.getDiaSemana().getDescripcion(),
+                this.getHoraInicio(),
+                this.getHoraFin());
+    }
 }
