@@ -37,4 +37,43 @@ public class Inscripcion {
 
     @OneToOne(mappedBy = "inscripcion")
     private Calificacion calificacion;
+
+
+    public static Inscripcion crear(LocalDate fechaInscripcion) {
+            //validarDatos(nombre, capacidad);
+
+            return Inscripcion.builder()
+//                    .alumno(alumno)
+//                    .grupo(grupo)
+                    .fechaInscripcion(fechaInscripcion)
+                    //.calificacion(calificacion)
+                    .build();
+            }
+
+
+
+    public void actualizar(Alumno alumno, Grupo grupo, LocalDate fechaInscripcion, Calificacion calificacion) {
+        //validarDatos(nombre, capacidad);
+
+        this.alumno=alumno;
+        this.grupo= grupo;
+        this.fechaInscripcion = fechaInscripcion;
+        this.calificacion= calificacion;
+    }
+
+    public void asignarDatosAlumno(Alumno alumno){
+        //validacion
+        this.alumno= alumno;
+    }
+
+    public void asignarDatosGrupo(Grupo grupo){
+        //validacion
+        this.grupo= grupo;
+    }
+
+    public void asignarDatosCalificacion(Calificacion calificacion){
+        this.calificacion= calificacion;
+    }
+
+
 }
