@@ -53,7 +53,7 @@ public class Alumno {
         return String.join(" ",
                 this.getNombre(),
                 this.getApellidoPaterno(),
-                this.getApellidoPaterno()
+                this.getApellidoMaterno()
         );
     }
 
@@ -66,7 +66,9 @@ public class Alumno {
                 .toList();
 
         if (calificaciones.isEmpty())
-            return BigDecimal.ZERO;
+            return BigDecimal.ZERO.setScale(
+                    2,
+                    RoundingMode.HALF_UP);
 
         BigDecimal suma = calificaciones.stream()
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -93,12 +95,21 @@ public class Alumno {
         this.matricula = matricula.trim();
     }
 
-    public boolean cambioEnDatos(String nombre, String apellidoPaterno, String apellidoMaterno){
+    public boolean cambioEnDatos(String nombre,
+                                 String apellidoPaterno,
+                                 String apellidoMaterno){
         validarDatos(nombre, apellidoPaterno, apellidoMaterno);
-        return !this.nombre.equals(nombre) ||  !this.apellidoPaterno.equals(apellidoPaterno) || !this.apellidoMaterno.equals(apellidoMaterno);
+        return !this.nombre.equals(nombre.trim()) ||
+                !this.apellidoPaterno.equals(apellidoPaterno.trim()) ||
+                !this.apellidoMaterno.equals(apellidoMaterno.trim());
     }
 
-    public void actualizar(String nombre, String apellidoPaterno, String apellidoMaterno, String email, String matricula){
+    public void actualizar(String nombre,
+                           String apellidoPaterno,
+                           String apellidoMaterno,
+                           String email,
+                           String matricula)
+    {
         validarDatos(nombre, apellidoPaterno, apellidoMaterno);
         asignarDatosAcademicos(email, matricula);
 
@@ -107,7 +118,10 @@ public class Alumno {
         this.apellidoMaterno= apellidoMaterno.trim();
     }
 
-    public static  Alumno crear(String nombre, String apellidoPaterno, String apellidoMaterno){
+    public static  Alumno crear(String nombre,
+                                String apellidoPaterno,
+                                String apellidoMaterno)
+    {
         validarDatos(nombre, apellidoPaterno, apellidoMaterno);
         return Alumno.builder()
                 .nombre(nombre.trim())
@@ -115,5 +129,4 @@ public class Alumno {
                 .apellidoMaterno(apellidoMaterno.trim())
                 .build();
     }
-
 }
