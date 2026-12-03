@@ -8,7 +8,7 @@ public record DatosCurso(
         @Schema(description = "Nombre del curso", example = "Matemáticas I")
         String nombre,
 
-        @Schema(description = "Descripción del curso", example = "Curso de cálculo integral")
+        @Schema(description = "Descripción del curso", example = "Curso de matemáticas")
         String descripcion,
 
         @Schema(description = "Créditos del curso", example = "5")

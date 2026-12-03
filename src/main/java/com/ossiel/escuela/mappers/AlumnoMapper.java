@@ -2,6 +2,7 @@ package com.ossiel.escuela.mappers;
 
 import com.ossiel.escuela.dto.alumnos.AlumnoRequest;
 import com.ossiel.escuela.dto.alumnos.AlumnoResponse;
+import com.ossiel.escuela.dto.datos.DatosAlumno;
 import com.ossiel.escuela.dto.datos.DatosCalificacion;
 import com.ossiel.escuela.entities.Alumno;
 import com.ossiel.escuela.utils.StringCustomUtils;
@@ -23,7 +24,9 @@ public class AlumnoMapper implements CommonMapper<AlumnoRequest, AlumnoResponse,
     }
 
     public Alumno requestAEntidad(AlumnoRequest request, String email, String matricula){
-        if(request == null);
+        if(request == null){
+            return null;
+        }
 
         Alumno alumno = requestAEntidad(request);
         alumno.asignarDatosAcademicos(email,matricula);

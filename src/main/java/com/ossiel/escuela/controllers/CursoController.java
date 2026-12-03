@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/curso")
+@RequestMapping("/api/cursos")
 @Tag(name = "API Cursos", description = "Métodos para gestión de cursos")
 public class CursoController extends CrudController<CursoRequest, CursoResponse, CursoService> {
     public CursoController(CursoService service) {
