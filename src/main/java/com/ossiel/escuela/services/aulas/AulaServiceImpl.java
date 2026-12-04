@@ -4,8 +4,10 @@ import com.ossiel.escuela.dto.aulas.AulaRequest;
 import com.ossiel.escuela.dto.aulas.AulaResponse;
 import com.ossiel.escuela.entities.Aula;
 import com.ossiel.escuela.exceptions.ConflictoException;
+import com.ossiel.escuela.exceptions.EntidadRelacionadaException;
 import com.ossiel.escuela.mappers.AulaMapper;
 import com.ossiel.escuela.repositories.AulaRepository;
+import com.ossiel.escuela.repositories.GrupoRepository;
 import com.ossiel.escuela.utils.ServiceUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,6 +23,7 @@ import java.util.List;
 public class AulaServiceImpl implements AulaService{
     private final AulaMapper aulaMapper;
     private final AulaRepository aulaRepository;
+    private final GrupoRepository grupoRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -74,10 +77,14 @@ public class AulaServiceImpl implements AulaService{
 
         log.info("Eliminando aula con el id: {}", id);
 
+        if (grupoRepository.existsByAulaId(id))
+            throw new EntidadRelacionadaException(
+                    "No se puede eliminar el aula ya que tiene grupos asignados");
+
         aulaRepository.delete(aula);
         aulaRepository.flush();
 
-        log.info("Aula {} eliminado", aula);
+        log.info("Aula {} eliminada", aula.getNombre());
     }
 
     private Aula obtenerAula(Long id) {

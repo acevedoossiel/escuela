@@ -53,11 +53,8 @@ public class Aula {
     }
 
     public static void validarDatos(String nombre, Integer capacidad){
-
-        StringCustomUtils.validarNoVacio(nombre, "El nombre es requerido");
-        StringCustomUtils.validarTamanio(nombre, 2, 30, "El nombre debe tener entre 2 y 50 caracteres");
+        StringCustomUtils.validarTamanio(nombre, 2, 30, "El nombre debe tener entre 2 y 30 caracteres");
         ValoresNumericosUtils.validarNumeroRequerido(capacidad, "Capacidad es requerido");
         ValoresNumericosUtils.validarEnteroPositivo(capacidad, "Capacidad debe ser mayor que 0");
-
     }
 }

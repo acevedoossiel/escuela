@@ -1,33 +1,22 @@
 package com.ossiel.escuela.dto.calificaciones;
 
-import com.ossiel.escuela.dto.datos.DatosAlumno;
-import com.ossiel.escuela.dto.datos.DatosGrupo;
 import com.ossiel.escuela.dto.datos.DatosInscripcion;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.Pattern;
 
 import java.math.BigDecimal;
 
-@Schema(description = "Datos de una calificacion")
+@Schema(description = "Datos de una calificación")
 public record CalificacionResponse(
-        @Schema(description = "Id de la calificacion")
+        @Schema(description = "ID de la calificación", example = "2")
         Long id,
 
-        @Schema(description = "Datos de la inscripcion")
+        @Schema(description = "Datos de la inscripción")
         DatosInscripcion inscripcion,
 
-        @Schema(description = "Calificacion")
+        @Schema(description = "Calificación obtenida", example = "9")
         BigDecimal calificacion,
 
-        @Schema(
-                description = "Fecha de registro de la calificación",
-                example = "11/02/2026",
-                pattern = "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\\d{4}$"
-        )
-        @Pattern(
-                regexp = "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\\d{4}$",
-                message = "El formato debe ser dd/MM/yyyy"
-        )
+        @Schema(description = "Fecha de registro de la calificación en formato dd/MM/yyyy", example = "11/02/2026")
         String fechaRegistro
 ) {
 }

@@ -1,16 +1,13 @@
 package com.ossiel.escuela.dto.cursos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 @Schema(description = "Datos necesarios para crear un curso")
 public record CursoRequest(
         @Schema(description = "Nombre del curso", example = "Java")
-        @Size(max = 100, message = "El Curso debe tener maximo 100 caracteres")
-        @NotNull(message = "El nombre del curso es requerido")
+        @Size(min = 1, max = 100, message = "El Curso debe tener maximo 100 caracteres")
+        @NotBlank(message = "El nombre del curso es requerido")
         String nombre,
 
         @Schema(description = "Descripcion del curso", example = "Curso de Java")

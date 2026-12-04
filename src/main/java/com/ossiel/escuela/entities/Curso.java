@@ -60,6 +60,9 @@ public class Curso {
     private static void validarDatos(String nombre, String descripcion, Integer creditos) {
         StringCustomUtils.validarNoVacio(nombre, "El nombre del curso es requerido");
         StringCustomUtils.validarTamanio(nombre, 1,100,"El nombre no debe exceder los 100 caracteres");
+        if (descripcion != null && descripcion.length() > 200) {
+            throw new DatoInvalidoException("La descripción no debe exceder los 200 caracteres");
+        }
         ValoresNumericosUtils.validarEnteroPositivo(creditos, "Los créditos deben ser positivos");
         ValoresNumericosUtils.validarNumeroRequerido(creditos,"Los créditos son requeridos");
     }

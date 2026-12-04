@@ -7,25 +7,24 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.List;
 
-@Schema(description = "Datos de un grupo")
+@Schema(description = "Detalle de un grupo")
 public record GrupoResponse(
-        @Schema(description = "ID de grupo", example = "1")
-        Long idGrupo,
+        @Schema(description = "ID del grupo", example = "1")
+        Long id,
 
-        @Schema(description = "curso")
-        DatosCurso datosCurso,
+        @Schema(description = "Datos del curso", example = "Datos del curso...")
+        DatosCurso curso,
 
-        @Schema(description = "maestro")
-        DatosMaestro datosMaestro,
+        @Schema(description = "Datos del maestro", example = "Datos del maestro...")
+        DatosMaestro maestro,
 
-        @Schema(description = "aula")
-        DatosAula datosAula,
+        @Schema(description = "Datos del aula", example = "Datos del aula...")
+        DatosAula aula,
 
-        @Schema(description = "Horario")
-        List<String> datosHorario,
+        @Schema(description = "Horarios asignados", example = "Datos de los horarios")
+        List<String> horarios,
 
-        @Schema(description = "Periodo del curso", example = "2025-B")
+        @Schema(description = "Periodo", example = "2026-01")
         String periodo
-
 ) {
 }

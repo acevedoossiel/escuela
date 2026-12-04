@@ -2,9 +2,9 @@ package com.ossiel.escuela.dto.datos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-@Schema
+@Schema(description = "Datos del aula")
 public record DatosAula(
-        @Schema(description = "Nombre del aula", example = "Alua 1")
+        @Schema(description = "Nombre del aula", example = "Aula 101")
         String nombre,
 
         @Schema(description = "Capacidad del aula", example = "30")
