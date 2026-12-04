@@ -6,21 +6,21 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
 
-@Schema(description = "Datos de una inscripcion")
+@Schema(description = "Datos de una inscripción")
 public record InscripcionResponse(
-        @Schema(description = "Id de la inscripcion")
+        @Schema(description = "ID de la inscripción", example = "1")
         Long id,
 
-        @Schema(description = "Datos del alumno")
+        @Schema(description = "Datos del alumno", example = "Datos del alumno...")
         DatosAlumno alumno,
 
-        @Schema(description = "Datos del grupo")
+        @Schema(description = "Datos del grupo", example = "Datos del grupo")
         DatosGrupo grupo,
 
-        @Schema(description = "Calificacion")
+        @Schema(description = "Calificación asignada (null si aún no ha sido calificado)", example = "9.5")
         BigDecimal calificacion,
 
-        @Schema(description = "Fecha de inscripcion")
+        @Schema(description = "Fecha de inscripción en formato dd/MM/yyyy", example = "23/11/2026")
         String fechaInscripcion
 ) {
 }

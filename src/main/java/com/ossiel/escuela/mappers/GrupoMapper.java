@@ -7,18 +7,17 @@ import com.ossiel.escuela.entities.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class GrupoMapper implements CommonMapper<GrupoRequest, GrupoResponse, Grupo> {
 
     @Override
     public Grupo requestAEntidad(GrupoRequest request) {
-
         return request == null
                 ? null
-                : Grupo.crear(
-                request.periodo()
-        );
+                : Grupo.crear(request.periodo());
     }
 
     public Grupo requestAEntidad(GrupoRequest request, Curso curso, Maestro maestro, Aula aula) {
@@ -43,13 +42,13 @@ public class GrupoMapper implements CommonMapper<GrupoRequest, GrupoResponse, Gr
                 entidadADatosCurso(grupo),
                 entidadADatosMaestro(grupo),
                 entidadADatosAula(grupo),
-                grupo.getHorarios()
-                        .stream()
-                        .map(Horario::obtenerHorario).toList(),
+                grupo.getHorarios() == null
+                        ? List.of()
+                        : grupo.getHorarios().stream()
+                        .map(Horario::obtenerHorario)
+                        .toList(),
                 grupo.getPeriodo());
     }
-
-
 
     public DatosCurso entidadADatosCurso(Grupo entidad) {
         if (entidad.getCurso() == null) {
@@ -62,19 +61,19 @@ public class GrupoMapper implements CommonMapper<GrupoRequest, GrupoResponse, Gr
         );
     }
 
-    public DatosMaestro entidadADatosMaestro(Grupo entidad){
-        if(entidad.getMaestro()== null){
+    public DatosMaestro entidadADatosMaestro(Grupo entidad) {
+        if (entidad.getMaestro() == null) {
             return null;
         }
         return new DatosMaestro(
-                entidad.getMaestro().getNombre(),
+                entidad.getMaestro().obtenerNombreCompleto(),
                 entidad.getMaestro().getEmail(),
                 entidad.getMaestro().getTelefono()
         );
     }
 
-    public DatosAula entidadADatosAula(Grupo entidad){
-        if (entidad.getAula() == null){
+    public DatosAula entidadADatosAula(Grupo entidad) {
+        if (entidad.getAula() == null) {
             return null;
         }
         return new DatosAula(
@@ -82,6 +81,7 @@ public class GrupoMapper implements CommonMapper<GrupoRequest, GrupoResponse, Gr
                 entidad.getAula().getCapacidad()
         );
     }
+
     public DatosGrupo entidadADatosGrupo(Grupo grupo) {
         return grupo == null
                 ? null
@@ -91,6 +91,4 @@ public class GrupoMapper implements CommonMapper<GrupoRequest, GrupoResponse, Gr
                 grupo.getAula().getNombre(),
                 grupo.getPeriodo());
     }
-
-
 }

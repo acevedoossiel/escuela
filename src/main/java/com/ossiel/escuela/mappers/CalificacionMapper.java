@@ -7,31 +7,28 @@ import com.ossiel.escuela.dto.datos.DatosGrupo;
 import com.ossiel.escuela.dto.datos.DatosInscripcion;
 import com.ossiel.escuela.entities.Calificacion;
 import com.ossiel.escuela.entities.Inscripcion;
+import com.ossiel.escuela.utils.StringCustomUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
-import java.time.LocalDate;
 
 @Component
 @RequiredArgsConstructor
 public class CalificacionMapper implements CommonMapper<CalificacionRequest, CalificacionResponse, Calificacion> {
+
     @Override
     public Calificacion requestAEntidad(CalificacionRequest request) {
         return request == null
                 ? null
-                : Calificacion.crear(
-                request.calificacion()
-        );
+                : Calificacion.crear(request.calificacion());
     }
 
-    public Calificacion requestAEntidad(CalificacionRequest request, Inscripcion inscripcion){
-        if (request== null){
+    public Calificacion requestAEntidad(CalificacionRequest request, Inscripcion inscripcion) {
+        if (request == null) {
             return null;
         }
         Calificacion calificacion = requestAEntidad(request);
         calificacion.asignarDatosInscripcion(inscripcion);
         return calificacion;
-
     }
 
     @Override
@@ -39,43 +36,43 @@ public class CalificacionMapper implements CommonMapper<CalificacionRequest, Cal
         return entidad == null
                 ? null
                 : new CalificacionResponse(
-                        entidad.getId(),
-                        entidadADatosInscripcion(entidad),
-                        entidad.getCalificacion(),
-                entidad.getFechaRegistro().toString()
+                entidad.getId(),
+                entidadADatosInscripcion(entidad),
+                entidad.getCalificacion(),
+                StringCustomUtils.localDateAString(entidad.getFechaRegistro())
         );
     }
 
-    public DatosInscripcion entidadADatosInscripcion(Calificacion entidad){
-        if (entidad == null){
+    public DatosInscripcion entidadADatosInscripcion(Calificacion entidad) {
+        if (entidad == null || entidad.getInscripcion() == null) {
             return null;
         }
         return new DatosInscripcion(
                 entidadADatosAlumno(entidad),
                 entidadADatosGrupo(entidad),
-                LocalDate.now().toString()
+                StringCustomUtils.localDateAString(entidad.getInscripcion().getFechaInscripcion())
         );
     }
 
     public DatosAlumno entidadADatosAlumno(Calificacion entidad) {
-        if (entidad == null) {
+        if (entidad == null || entidad.getInscripcion() == null || entidad.getInscripcion().getAlumno() == null) {
             return null;
         }
         return new DatosAlumno(
-                entidad.getInscripcion().getAlumno().getNombre(),
+                entidad.getInscripcion().getAlumno().obtenerNombreCompleto(),
                 entidad.getInscripcion().getAlumno().getMatricula(),
                 entidad.getInscripcion().getAlumno().getEmail(),
-                entidad.getInscripcion().getAlumno().getFechaIngreso().toString()
+                StringCustomUtils.localDateAString(entidad.getInscripcion().getAlumno().getFechaIngreso())
         );
     }
 
-    public DatosGrupo entidadADatosGrupo(Calificacion entidad){
-        if (entidad == null){
+    public DatosGrupo entidadADatosGrupo(Calificacion entidad) {
+        if (entidad == null || entidad.getInscripcion() == null || entidad.getInscripcion().getGrupo() == null) {
             return null;
         }
         return new DatosGrupo(
                 entidad.getInscripcion().getGrupo().getCurso().getNombre(),
-                entidad.getInscripcion().getGrupo().getMaestro().getNombre(),
+                entidad.getInscripcion().getGrupo().getMaestro().obtenerNombreCompleto(),
                 entidad.getInscripcion().getGrupo().getAula().getNombre(),
                 entidad.getInscripcion().getGrupo().getPeriodo()
         );

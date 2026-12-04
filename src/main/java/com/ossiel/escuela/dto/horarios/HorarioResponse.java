@@ -8,10 +8,10 @@ public record HorarioResponse(
         @Schema(description = "ID del horario")
         Long id,
 
-        @Schema(description = "Datos dle grupo")
+        @Schema(description = "Datos del grupo")
         DatosGrupo grupo,
 
-        @Schema(description = "Datos del horario")
+        @Schema(description = "Datos del horario", example = "Lunes 08:00 - 10:00")
         String horario
 ) {
 }

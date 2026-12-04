@@ -87,6 +87,19 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(e, pd, headers, status, request);
     }
 
+    // 400: falló @Positive, @Min
+    @ExceptionHandler(jakarta.validation.ConstraintViolationException.class)
+    public ProblemDetail handleConstraintViolation(jakarta.validation.ConstraintViolationException e) {
+        log.warn("Violación de restricción en parámetros: {}", e.getMessage());
+        List<String> errores = e.getConstraintViolations().stream()
+                .map(v -> v.getMessage())
+                .toList();
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST, "Uno o más parámetros no son válidos.");
+        pd.setProperty("errores", errores);
+        return pd;
+    }
+
     // ---------- Red de seguridad ----------
 
     // 500: cualquier error que no previmos

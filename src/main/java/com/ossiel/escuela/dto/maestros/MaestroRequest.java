@@ -32,6 +32,6 @@ public record MaestroRequest(
 
         @Schema(description = "Teléfono del maestro", example = "1234567890")
         @NotBlank(message = "El teléfono es requerido")
-        @Pattern(regexp = "^[0-9]{10}", message = "El teléfono debe contener solo 10 dígitos")
+        @Pattern(regexp = "^[0-9]{10}$", message = "El teléfono debe contener solo 10 dígitos")
         String telefono
 ) {}

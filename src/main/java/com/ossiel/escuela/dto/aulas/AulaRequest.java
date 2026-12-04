@@ -6,7 +6,7 @@ import jakarta.validation.constraints.*;
 @Schema(description = "Datos necesarios para crear un aula")
 public record AulaRequest(
 
-        @Schema(description = "Nombre único del aula", example = "Aula 1    ")
+        @Schema(description = "Nombre único del aula", example = "Aula 101")
         @NotBlank(message = "El nombre es requerido")
         @Size(max = 30, message = "El nombre no puede exceder 30 caracteres")
         String nombre,

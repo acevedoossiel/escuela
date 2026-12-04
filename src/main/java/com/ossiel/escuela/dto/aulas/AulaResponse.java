@@ -8,7 +8,7 @@ public record AulaResponse(
         @Schema(description = "Identificador del aula", example = "1")
         Long id,
 
-        @Schema(description = "Nombre del aula", example = "Aula 1")
+        @Schema(description = "Nombre del aula", example = "Aula 101")
         String nombre,
 
         @Schema(description = "Capacidad máxima de alumnos", example = "30")

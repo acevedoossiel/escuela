@@ -1,5 +1,6 @@
 package com.ossiel.escuela.entities;
 
+import com.ossiel.escuela.exceptions.DatoInvalidoException;
 import com.ossiel.escuela.utils.StringCustomUtils;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -44,49 +45,49 @@ public class Grupo {
     @OneToMany(mappedBy = "grupo", fetch = FetchType.LAZY)
     private List<Horario> horarios = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "grupo", fetch = FetchType.LAZY)
     private List<Inscripcion> inscripciones = new ArrayList<>();
 
+    private static void validarPeriodo(String periodo) {
+        StringCustomUtils.validarTamanio(periodo, 7, 7,
+                "El periodo es requerido y debe tener el formato yyyy-MM");
 
-//    private static void validarDatos(String nombre, String apellidoPaterno) {
-//
-//    }
-
-    public void actualizar(Curso curso, Maestro maestro, Aula aula, Horario horario) {
-
-        //validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, telefono);
-        //validarUnicidad()
-
-        this.curso= curso;
-        this.maestro=maestro;
-        this.aula= aula;
-        this.periodo=horario.getGrupo().getPeriodo();
+        if (!periodo.trim().matches("^\\d{4}-(0[1-9]|1[0-2])$"))
+            throw new DatoInvalidoException("El periodo debe tener el formato yyyy-MM, por ejemplo 2026-01");
     }
 
-    public static Grupo crear(String periodo ) {
-
-        //validarDatos(nombre, apellidoPaterno, apellidoMaterno, email, telefono);
-        //validarUnicidad()
+    public static Grupo crear(String periodo) {
+        validarPeriodo(periodo);
 
         return Grupo.builder()
-                .periodo(periodo)
+                .periodo(periodo.trim())
                 .build();
     }
 
-    public void asignarCurso(Curso curso){
-        //validar datos
-
-        this.curso= curso;
+    public void actualizar(Curso curso, Maestro maestro, Aula aula, String periodo) {
+        validarPeriodo(periodo);
+        asignarCurso(curso);
+        asignarMaestro(maestro);
+        asignarAula(aula);
+        this.periodo = periodo.trim();
     }
 
-    public void asignarMaestro(Maestro maestro){
-        //validar datos
-
-        this.maestro= maestro;
+    public void asignarCurso(Curso curso) {
+        if (curso == null)
+            throw new DatoInvalidoException("El curso es requerido");
+        this.curso = curso;
     }
 
-    public void asignarAula(Aula aula){
+    public void asignarMaestro(Maestro maestro) {
+        if (maestro == null)
+            throw new DatoInvalidoException("El maestro es requerido");
+        this.maestro = maestro;
+    }
 
-        this.aula=aula;
+    public void asignarAula(Aula aula) {
+        if (aula == null)
+            throw new DatoInvalidoException("El aula es requerida");
+        this.aula = aula;
     }
 }

@@ -1,11 +1,16 @@
 package com.ossiel.escuela.entities;
 
 import com.ossiel.escuela.enums.DiaSemana;
+import com.ossiel.escuela.exceptions.DatoInvalidoException;
+import com.ossiel.escuela.utils.StringCustomUtils;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 
 @Entity
 @Table(name = "HORARIOS")
@@ -33,43 +38,56 @@ public class Horario {
     @Column(name = "HORA_FIN", length = 5, nullable = false)
     private String horaFin;
 
-    private static void validarDatos(String nombre, String apellidoPaterno) {
+    private static void validarDatos(DiaSemana dia, String horaInicio, String horaFin) {
+        if (dia == null)
+            throw new DatoInvalidoException("El día de la semana es requerido");
 
+        StringCustomUtils.validarTamanio(horaInicio, 5, 5,
+                "La hora de inicio es requerida y debe tener formato HH:mm");
+        StringCustomUtils.validarTamanio(horaFin, 5, 5,
+                "La hora de fin es requerida y debe tener formato HH:mm");
+
+        LocalTime inicio;
+        LocalTime fin;
+        try {
+            inicio = LocalTime.parse(horaInicio.trim());
+            fin = LocalTime.parse(horaFin.trim());
+        } catch (DateTimeParseException e) {
+            throw new DatoInvalidoException("Las horas deben tener el formato válido HH:mm (00:00 a 23:59)");
+        }
+
+        if (!fin.isAfter(inicio))
+            throw new DatoInvalidoException("La hora de fin debe ser posterior a la hora de inicio");
     }
 
-    public void asignarDatosGrupo(Grupo grupo){
-        //validar datos
-
-        this.grupo= grupo;
+    public void asignarDatosGrupo(Grupo grupo) {
+        if (grupo == null)
+            throw new DatoInvalidoException("El grupo es requerido");
+        this.grupo = grupo;
     }
 
     public void actualizar(Grupo grupo, DiaSemana dia, String horaInicio, String horaFin) {
+        validarDatos(dia, horaInicio, horaFin);
+        asignarDatosGrupo(grupo);
 
-        //validar datos
-        //validar unicidad con la funcion en base
-
-        this.grupo = grupo;
         this.diaSemana = dia;
-        this.horaInicio = horaInicio;
-        this.horaFin = horaFin;
+        this.horaInicio = horaInicio.trim();
+        this.horaFin = horaFin.trim();
     }
 
     public static Horario crear(DiaSemana dia, String horaInicio, String horaFin) {
-
-        //validar datos
-        //validar unicidad con la funcion en base
+        validarDatos(dia, horaInicio, horaFin);
 
         return Horario.builder()
                 .diaSemana(dia)
-                .horaInicio(horaInicio)
-                .horaFin(horaFin)
+                .horaInicio(horaInicio.trim())
+                .horaFin(horaFin.trim())
                 .build();
     }
 
     public String obtenerHorario() {
-        return String.join(" ",
-                this.getDiaSemana().getDescripcion(),
-                this.getHoraInicio(),
-                this.getHoraFin());
+        return this.getDiaSemana().getDescripcion() + " "
+                + this.getHoraInicio() + " - "
+                + this.getHoraFin();
     }
 }
